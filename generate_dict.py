@@ -5,10 +5,7 @@ import re
 
 def generate_dict(df):
     res = {}
-    count = 1
     for speech in df["content"]:
-        print(f"Speech n{count}")
-        count += 1
         lower_text = speech.lower()
         lower_text = re.sub(r"[^\w\s]", "", lower_text)
         lower_text = ["<BOS>"] + lower_text.split()
